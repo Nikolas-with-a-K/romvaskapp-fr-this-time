@@ -1,0 +1,119 @@
+:root {
+    --flis: #e6eeed;
+    --flis-lys: #f4f8f7;
+    --blekk: #12343b;
+    --blekk-dempet: #4b6a70;
+    --skilt: #f2c230;
+    --vasket: #1f7a4d;
+    --gjenstar: #8a6a00;
+    --forsinket: #b3261e;
+    --linje: #c3d3d1;
+    --radius: 10px;
+}
+ 
+* { box-sizing: border-box; }
+ 
+body {
+    margin: 0;
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    color: var(--blekk);
+    background: var(--flis);
+    line-height: 1.5;
+}
+ 
+/* Topplinje i samme gule som et «vått gulv»-skilt */
+.topp {
+    background: var(--skilt);
+    padding: 0.9rem 1.25rem;
+    border-bottom: 4px solid var(--blekk);
+}
+.logo { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em; }
+ 
+.side {
+    display: grid;
+    gap: 2rem;
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+}
+ 
+h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 0.75rem; }
+h2 { font-size: 1.35rem; margin: 0 0 1rem; }
+.intro p { max-width: 34rem; color: var(--blekk-dempet); }
+ 
+/* Eksempel på romliste */
+.eksempel {
+    margin-top: 1.5rem;
+    background: var(--flis-lys);
+    border: 1px solid var(--linje);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    max-width: 26rem;
+}
+.eksempel-tittel { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--blekk-dempet); }
+.romliste { list-style: none; margin: 0; padding: 0; }
+.romliste li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--linje);
+}
+.romliste li:first-child { border-top: 0; }
+ 
+.status { font-size: 0.85rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; border: 2px solid currentColor; }
+.status-vasket { color: var(--vasket); }
+.status-gjenstar { color: var(--gjenstar); }
+.status-forsinket { color: var(--forsinket); }
+ 
+/* Innlogging */
+.innlogging {
+    background: var(--flis-lys);
+    border: 2px solid var(--blekk);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    align-self: start;
+}
+.felt { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+ 
+input {
+    width: 100%;
+    font: inherit;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--blekk-dempet);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--blekk);
+}
+.passord-rad { display: flex; gap: 0.5rem; }
+ 
+button {
+    font: inherit;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 44px; /* stor nok til å treffe på mobil */
+}
+.primaer { width: 100%; background: var(--blekk); color: #fff; border: 0; padding: 0.7rem 1rem; }
+.primaer:hover { background: #0b2429; }
+.sekundaer { background: transparent; color: var(--blekk); border: 1px solid var(--blekk-dempet); padding: 0 1rem; }
+ 
+:focus-visible { outline: 3px solid var(--blekk); outline-offset: 2px; }
+.primaer:focus-visible { outline-color: var(--skilt); box-shadow: 0 0 0 5px var(--blekk); }
+ 
+.melding { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-left: 4px solid var(--forsinket); background: #fbeceb; border-radius: 4px; }
+.melding.info { border-color: var(--blekk); background: var(--flis); }
+ 
+.hjelp { margin: 1rem 0 0; font-size: 0.9rem; color: var(--blekk-dempet); }
+ 
+/* Bredere skjermer: tekst til venstre, innlogging til høyre */
+@media (min-width: 52rem) {
+    .side { grid-template-columns: 1.2fr 1fr; gap: 3rem; padding-top: 4rem; }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
+ 

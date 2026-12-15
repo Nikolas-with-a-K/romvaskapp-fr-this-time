@@ -1,0 +1,8 @@
+Renholdsappen
+
+Oversikt over renhold på skolen. Roller: renholder og administrator.
+
+Kjøre lokalt
+php -S localhost:8000
+
+Åpne http://localhost:8000. Kopier .env.example til .env og fyll inn databaseinfo (kommer i neste steg).
