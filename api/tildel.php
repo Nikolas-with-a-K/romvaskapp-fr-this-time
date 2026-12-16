@@ -34,10 +34,10 @@ try {
     $db = hent_db();
  
     // Finnes rommet?
-    $stmt = $db->prepare('SELECT id FROM rom WHERE id = ?');
+    $stmt = $db->prepare('SELECT id FROM rom WHERE id = ? AND aktiv = 1');
     $stmt->execute([$rom_id]);
     if (!$stmt->fetch()) {
-        svar(400, ['feil' => 'Rommet finnes ikke.']);
+        svar(400, ['feil' => 'Rommet finnes ikke eller er deaktivert.']);
     }
  
     // Er dette en aktiv renholder? (Man kan ikke tildele til en administrator eller deaktivert bruker.)

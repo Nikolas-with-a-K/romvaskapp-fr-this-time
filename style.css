@@ -164,3 +164,23 @@ select {
 .meny a:hover { border-bottom-color: var(--blekk-dempet); }
 .meny a[aria-current="page"] { border-bottom-color: var(--blekk); }
  
+/* ---------- Renholder-siden ---------- */
+.rom-liste { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.9rem; max-width: 36rem; }
+.rom-kort {
+    background: var(--flis-lys);
+    border: 2px solid var(--blekk);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.9rem;
+}
+.rom-kort > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.rom-navn { font-size: 1.6rem; line-height: 1.1; }
+.rom-sted { color: var(--blekk-dempet); font-size: 0.95rem; }
+.vask-knapp { min-height: 52px; font-size: 1.05rem; }
+.vask-knapp:disabled { opacity: 0.6; cursor: not-allowed; }
+ 
+/* Små knapper i tabeller */
+.sekundaer.liten { min-height: 36px; padding: 0 0.8rem; font-size: 0.9rem; }
+.sekundaer:disabled { opacity: 0.6; cursor: not-allowed; }
+ 

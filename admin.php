@@ -5,7 +5,7 @@ krev_rolle('administrator');
  
 // Valgene i skjemaet hentes fra databasen
 $db = hent_db();
-$rom = $db->query('SELECT id, navn, plassering FROM rom ORDER BY navn')->fetchAll();
+$rom = $db->query('SELECT id, navn, plassering FROM rom WHERE aktiv = 1 ORDER BY navn')->fetchAll();
 $renholdere = $db->query(
     "SELECT id, navn FROM brukere WHERE rolle = 'renholder' AND aktiv = 1 ORDER BY navn"
 )->fetchAll();
@@ -25,6 +25,7 @@ $idag = date('Y-m-d');
         <span class="logo">Renholdsappen</span>
         <nav class="meny">
             <a href="admin.php" aria-current="page">Status</a>
+            <a href="rom.php">Rom</a>
             <a href="brukere.php">Brukere</a>
         </nav>
         <span class="bruker">

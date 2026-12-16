@@ -1,4 +1,4 @@
-// brukere.js – liste over brukere og skjema for å opprette nye (administrator).
+// brukere.js – liste over brukere, opprette nye og aktivere/deaktivere (administrator).
  
 const rader = document.getElementById('bruker-rader');
 const listeFeil = document.getElementById('liste-feil');
@@ -13,6 +13,11 @@ function visMelding(tekst, type = 'feil') {
     melding.hidden = false;
 }
  
+function visListeFeil(tekst) {
+    listeFeil.textContent = tekst;
+    listeFeil.hidden = false;
+}
+ 
 function lagCelle(tekst) {
     const td = document.createElement('td');
     td.textContent = tekst; // textContent hindrer at navn kan kjøre som HTML
@@ -25,22 +30,65 @@ async function lastBrukere() {
         const respons = await fetch('api/brukere_api.php');
         const data = await respons.json();
         if (!respons.ok) {
-            listeFeil.textContent = data.feil || 'Kunne ikke hente brukere.';
-            listeFeil.hidden = false;
+            visListeFeil(data.feil || 'Kunne ikke hente brukere.');
             return;
         }
-        rader.replaceChildren();
-        for (const b of data.brukere) {
-            const tr = document.createElement('tr');
-            tr.appendChild(lagCelle(b.navn));
-            tr.appendChild(lagCelle(b.brukernavn));
-            tr.appendChild(lagCelle(ROLLETEKST[b.rolle] || b.rolle));
-            tr.appendChild(lagCelle(Number(b.aktiv) === 1 ? 'Aktiv' : 'Deaktivert'));
-            rader.appendChild(tr);
+        tegnTabell(data.brukere, data.meg);
+    } catch (feil) {
+        visListeFeil('Fikk ikke kontakt med serveren.');
+    }
+}
+ 
+function tegnTabell(brukere, megId) {
+    rader.replaceChildren();
+    for (const b of brukere) {
+        const erAktiv = Number(b.aktiv) === 1;
+        const tr = document.createElement('tr');
+        tr.appendChild(lagCelle(b.navn));
+        tr.appendChild(lagCelle(b.brukernavn));
+        tr.appendChild(lagCelle(ROLLETEKST[b.rolle] || b.rolle));
+        tr.appendChild(lagCelle(erAktiv ? 'Aktiv' : 'Deaktivert'));
+ 
+        const knappCelle = document.createElement('td');
+        if (Number(b.id) === megId) {
+            knappCelle.textContent = '(deg)'; // man kan ikke deaktivere seg selv
+        } else {
+            const knapp = document.createElement('button');
+            knapp.type = 'button';
+            knapp.className = 'sekundaer liten';
+            knapp.textContent = erAktiv ? 'Deaktiver' : 'Aktiver';
+            knapp.addEventListener('click', () => settAktiv(b, !erAktiv, knapp));
+            knappCelle.appendChild(knapp);
+        }
+        tr.appendChild(knappCelle);
+ 
+        rader.appendChild(tr);
+    }
+}
+ 
+async function settAktiv(b, aktiv, knapp) {
+    if (!aktiv && !confirm('Deaktivere ' + b.navn + '? Brukeren mister tilgangen med en gang.')) {
+        return;
+    }
+    listeFeil.hidden = true;
+    knapp.disabled = true;
+ 
+    try {
+        const respons = await fetch('api/bruker_aktiv.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bruker_id: b.id, aktiv }),
+        });
+        const data = await respons.json();
+        if (respons.ok) {
+            lastBrukere();
+        } else {
+            visListeFeil(data.feil || 'Kunne ikke endre brukeren.');
+            knapp.disabled = false;
         }
     } catch (feil) {
-        listeFeil.textContent = 'Fikk ikke kontakt med serveren.';
-        listeFeil.hidden = false;
+        visListeFeil('Fikk ikke kontakt med serveren.');
+        knapp.disabled = false;
     }
 }
  

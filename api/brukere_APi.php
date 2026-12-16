@@ -20,7 +20,7 @@ try {
         $brukere = $db->query(
             'SELECT id, navn, brukernavn, rolle, aktiv FROM brukere ORDER BY rolle, navn'
         )->fetchAll();
-        svar(200, ['brukere' => $brukere]);
+        svar(200, ['brukere' => $brukere, 'meg' => (int) $_SESSION['bruker_id']]);
     }
  
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

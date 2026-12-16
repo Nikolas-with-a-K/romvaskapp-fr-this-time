@@ -31,7 +31,7 @@ try {
          JOIN rom r       ON r.id = t.rom_id
          JOIN brukere b   ON b.id = t.renholder_id
          LEFT JOIN brukere v ON v.id = t.vasket_av
-         WHERE t.dato = CURDATE() OR t.vasket_tid IS NULL
+         WHERE (t.dato = CURDATE() OR t.vasket_tid IS NULL) AND r.aktiv = 1
          ORDER BY t.dato, r.navn"
     )->fetchAll();
  

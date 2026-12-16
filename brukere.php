@@ -9,13 +9,14 @@ krev_rolle('administrator');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Brukere – Renholdsappen</title>
     <link rel="stylesheet" href="style.css">
-<script src="brukere.js" defer></script>
+    <script src="brukere.js" defer></script>
 </head>
 <body>
     <header class="topp">
         <span class="logo">Renholdsappen</span>
         <nav class="meny">
             <a href="admin.php">Status</a>
+            <a href="rom.php">Rom</a>
             <a href="brukere.php" aria-current="page">Brukere</a>
         </nav>
         <span class="bruker">
@@ -30,7 +31,7 @@ krev_rolle('administrator');
             <div class="tabell-ramme">
                 <table>
                     <thead>
-                        <tr><th>Navn</th><th>Brukernavn</th><th>Rolle</th><th>Status</th></tr>
+                        <tr><th>Navn</th><th>Brukernavn</th><th>Rolle</th><th>Status</th><th></th></tr>
                     </thead>
                     <tbody id="bruker-rader"></tbody>
                 </table>
