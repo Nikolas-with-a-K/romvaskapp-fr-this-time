@@ -1,15 +1,15 @@
 <?php
 // index.php – forsiden med innlogging.
-// Senere: hvis brukeren allerede er logget inn, send dem videre til riktig side etter rolle.
-session_start();
+require __DIR__ . '/auth.php';
+start_sesjon();
+ 
+// Allerede innlogget? Send videre etter rolle.
+if (isset($_SESSION['rolle'])) {
+    header('Location: ' . side_for_rolle($_SESSION['rolle']));
+    exit;
+}
  
 $tittel = 'Renholdsappen';
- 
-// Kommer i neste steg:
-// if (isset($_SESSION['rolle'])) {
-//     header('Location: ' . ($_SESSION['rolle'] === 'administrator' ? 'admin.php' : 'renholder.php'));
-//     exit;
-// }
 ?>
 <!DOCTYPE html>
 <html lang="nb">
@@ -17,8 +17,8 @@ $tittel = 'Renholdsappen';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($tittel) ?></title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script src="assets/js/app.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
     <header class="topp">
@@ -33,9 +33,9 @@ $tittel = 'Renholdsappen';
             <div class="eksempel" aria-label="Eksempel på romoversikt">
                 <p class="eksempel-tittel">Slik ser oversikten ut</p>
                 <ul class="romliste">
-                    <li><span>Klasserom 101</span><span class="status status-vasket">Vasket</span></li>
-                    <li><span>Kantina</span><span class="status status-gjenstar">Gjenstår</span></li>
-                    <li><span>Toalett 2. etasje</span><span class="status status-forsinket">Forsinket</span></li>
+                    <li><span>Rom 141</span><span class="status status-vasket">Vasket</span></li>
+                    <li><span>Rom 142</span><span class="status status-gjenstar">Gjenstår</span></li>
+                    <li><span>Rom 143</span><span class="status status-forsinket">Forsinket</span></li>
                 </ul>
             </div>
         </section>

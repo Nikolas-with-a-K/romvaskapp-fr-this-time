@@ -1,5 +1,4 @@
-// app.js – JavaScript for forsiden.
-// Innloggingen kobles til PHP-API-et (api/login.php) i neste steg.
+// app.js – JavaScript for forsiden (innlogging).
  
 const skjema = document.getElementById('login-skjema');
 const melding = document.getElementById('melding');
@@ -32,7 +31,21 @@ skjema.addEventListener('submit', async (e) => {
         return;
     }
  
-    // TODO: send til api/login.php med fetch() og send brukeren videre etter rolle.
-    visMelding('Innloggingen er ikke koblet til serveren ennå.', 'info');
+    try {
+        const respons = await fetch('api/login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ brukernavn, passord }),
+        });
+        const data = await respons.json();
+ 
+        if (respons.ok && data.redirect) {
+            window.location.href = data.redirect; // serveren bestemmer hvilken side
+        } else {
+            visMelding(data.feil || 'Innloggingen feilet.');
+        }
+    } catch (feil) {
+        visMelding('Fikk ikke kontakt med serveren.');
+    }
 });
  
